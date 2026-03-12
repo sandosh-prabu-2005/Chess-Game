@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Github and Vercel Quiz</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+height:100vh;
+background:linear-gradient(135deg,#ffd6e8,#d6f5ff,#fff5cc);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.quiz-container{
+width:1100px;
+min-height:750px;
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:#cc0066;
+font-size:38px;
+}
+
+.top-info{
+display:flex;
+justify-content:space-between;
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.question{
+font-size:24px;
+margin-bottom:20px;
+}
+
+.option{
+margin:15px 0;
+padding:18px;
+border-radius:12px;
+background:#f3f9ff;
+font-size:21px;
+display:flex;
+align-items:center;
+cursor:pointer;
+}
+
+.option:hover{
+background:#e6f7ff;
+}
+
+input[type="radio"]{
+transform:scale(1.8);
+margin-right:15px;
+}
+
+.correct-option{
+background:#c8f7c5 !important;
+border:2px solid green;
+}
+
+.wrong-option{
+background:#f7c5c5 !important;
+border:2px solid red;
+}
+
+button{
+margin-top:20px;
+padding:12px 30px;
+font-size:20px;
+border:none;
+background:#ff4da6;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+#nextBtn{
+background:#0099cc;
+}
+
+.feedback{
+margin-top:20px;
+font-weight:bold;
+font-size:20px;
+color:#660033;
+white-space:pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<h1>Github And Vercel Quiz</h1>
+
+<div class="top-info">
+<div id="roll"></div>
+<div id="progress"></div>
+</div>
+
+<div class="question" id="question"></div>
+<div id="options"></div>
+
+<button id="submitBtn" onclick="checkAnswer()">Submit</button>
+<button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+
+<div id="feedback" class="feedback"></div>
+
+</div>
+
+<script>
+
+let questions=[
+{"question":"What is Git mainly used for?","options":["Operating system management","Version control of code","Graphic editing","Database hosting"],"answer":1,"explanation":"Git tracks changes in source code and manages versions."},
+
+{"question":"Which command copies a remote repository to your computer?","options":["git fork","git init","git clone","git start"],"answer":2,"explanation":"git clone downloads the repository locally."},
+
+{"question":"What does 'git init' do?","options":["Creates a new Git repository","Deletes repository","Uploads project","Creates branch"],"answer":0,"explanation":"git init initializes a repository."},
+
+{"question":"Which command commits staged changes?","options":["git store","git add","git commit -m","git record"],"answer":2,"explanation":"git commit saves changes with a message."},
+
+{"question":"Which command stages all changed files?","options":["git push","git add .","git save","git upload"],"answer":1,"explanation":"git add . moves files to staging."},
+
+{"question":"Which command uploads commits to GitHub?","options":["git upload","git transfer","git commit","git push"],"answer":3,"explanation":"git push sends commits to remote repository."},
+
+{"question":"Which command downloads latest updates from remote repository?","options":["git pull","git update","git merge","git sync"],"answer":0,"explanation":"git pull fetches and merges remote changes."},
+
+{"question":"Which company owns GitHub?","options":["Google","Microsoft","Amazon","Meta"],"answer":1,"explanation":"Microsoft acquired GitHub in 2018."},
+
+{"question":"Which feature lets developers suggest code changes?","options":["Commit","Fork","Pull request","Merge"],"answer":2,"explanation":"Pull requests allow code review before merging."},
+
+{"question":"What is a Git repository?","options":["Database system","Project folder with version tracking","Operating system","Web browser"],"answer":1,"explanation":"Repositories store code and history."},
+
+{"question":"Which command shows file status?","options":["git status","git check","git verify","git info"],"answer":0,"explanation":"git status shows modified and staged files."},
+
+{"question":"What does 'branch' mean in Git?","options":["Deleting code","Parallel version of project","Uploading project","Hosting code"],"answer":1,"explanation":"Branches allow separate development."},
+
+{"question":"Which command creates a new branch?","options":["git create","git branch","git fork","git start"],"answer":1,"explanation":"git branch creates new branches."},
+
+{"question":"Which command switches branch?","options":["git swap","git move","git checkout","git jump"],"answer":2,"explanation":"git checkout switches branches."},
+
+{"question":"Which command merges branches?","options":["git merge","git combine","git attach","git link"],"answer":0,"explanation":"git merge integrates branches."},
+
+{"question":"Which GitHub feature tracks bugs or tasks?","options":["Commits","Issues","Branches","Pulls"],"answer":1,"explanation":"Issues track tasks or bugs."},
+
+{"question":"Forking a repository means?","options":["Deleting repository","Copying repository to your account","Uploading files","Running code"],"answer":1,"explanation":"Fork creates your own copy of repo."},
+
+{"question":"Which command downloads changes without merging?","options":["git pull","git fetch","git sync","git merge"],"answer":1,"explanation":"git fetch downloads updates only."},
+
+{"question":"What is the default branch name in modern GitHub?","options":["master","main","root","primary"],"answer":1,"explanation":"GitHub now uses main as default."},
+
+{"question":"What is GitHub mainly used for?","options":["Code collaboration","Video streaming","Photo editing","Gaming"],"answer":0,"explanation":"GitHub enables collaborative development."},
+
+{"question":"What is Vercel mainly used for?","options":["Database storage","Deploying web applications","Game engines","File compression"],"answer":1,"explanation":"Vercel hosts and deploys web apps."},
+
+{"question":"Which framework is created by Vercel?","options":["React","Next.js","Vue","Angular"],"answer":1,"explanation":"Next.js is developed by Vercel."},
+
+{"question":"Which platform integrates easily with Vercel for deployment?","options":["GitHub","Photoshop","Excel","PowerPoint"],"answer":0,"explanation":"Vercel deploys directly from GitHub."},
+
+{"question":"What happens when code is pushed to GitHub connected to Vercel?","options":["Nothing","Manual deployment needed","Automatic deployment","Project deleted"],"answer":2,"explanation":"Vercel auto deploys."},
+
+{"question":"Which concept automates deployment after code updates?","options":["Continuous deployment","Manual hosting","Offline processing","Batch compilation"],"answer":0,"explanation":"Continuous deployment updates automatically."},
+
+{"question":"What does CDN mean?","options":["Cloud Data Node","Central Data Network","Content Delivery Network","Code Deployment Node"],"answer":2,"explanation":"CDN distributes content globally."},
+
+{"question":"Why does Vercel use CDN?","options":["Increase storage","Faster global website loading","Add security only","Store images"],"answer":1,"explanation":"CDN improves performance."},
+
+{"question":"Which language is commonly used with Git repositories?","options":["HTML","JavaScript","Both","None"],"answer":2,"explanation":"Both HTML and JavaScript projects use Git."},
+
+{"question":"Which command connects a local repo to GitHub remote?","options":["git remote add origin","git link repo","git attach","git connect"],"answer":0,"explanation":"git remote add origin links repository."},
+
+{"question":"Which command lists Git branches?","options":["git branches","git list","git branch","git show"],"answer":2,"explanation":"git branch lists branches."},
+
+{"question":"What is commit history?","options":["Record of changes","List of branches","Database table","Deployment log"],"answer":0,"explanation":"Commit history tracks project evolution."},
+
+{"question":"What does 'git log' display?","options":["Commit history","File contents","Server logs","Errors"],"answer":0,"explanation":"git log shows commit details."},
+
+{"question":"What is the purpose of README file?","options":["Explain project","Store database","Compile code","Run server"],"answer":0,"explanation":"README explains project usage."},
+
+{"question":"Which file stores ignored files in Git?","options":["ignore.txt","gitignore","readme.md",".gitignore"],"answer":3,"explanation":".gitignore lists ignored files."},
+
+{"question":"Which hosting platform is used for frontend deployment?","options":["Vercel","MongoDB","MySQL","Docker"],"answer":0,"explanation":"Vercel hosts frontend apps."},
+
+{"question":"Which language does Vercel commonly deploy?","options":["C++ only","React apps","Assembly","COBOL"],"answer":1,"explanation":"React and Next.js apps deploy easily."},
+
+{"question":"What is deployment?","options":["Writing code","Uploading app to server","Deleting project","Running tests"],"answer":1,"explanation":"Deployment publishes the application."},
+
+{"question":"Which tool manages version history?","options":["Git","HTML","CSS","Vercel"],"answer":0,"explanation":"Git tracks version history."},
+
+{"question":"Which command removes a file from staging?","options":["git remove","git reset","git delete","git clear"],"answer":1,"explanation":"git reset unstages files."},
+
+{"question":"Which Git command renames branch?","options":["git rename","git branch -m","git change","git modify"],"answer":1,"explanation":"git branch -m renames branch."},
+
+{"question":"Which GitHub feature shows project documentation?","options":["Wiki","Pull request","Fork","Branch"],"answer":0,"explanation":"GitHub wiki contains documentation."},
+
+{"question":"Which Git command deletes a branch?","options":["git remove branch","git delete","git branch -d","git erase"],"answer":2,"explanation":"git branch -d deletes branch."},
+
+{"question":"What is open source?","options":["Free software with public code","Private software","Paid software only","Hardware system"],"answer":0,"explanation":"Open source allows public contributions."},
+
+{"question":"Which GitHub feature allows collaboration discussion?","options":["Issues","Forks","Commits","Branches"],"answer":0,"explanation":"Issues enable discussion."},
+
+{"question":"Which service provides serverless deployment?","options":["Vercel","Photoshop","Excel","Notepad"],"answer":0,"explanation":"Vercel supports serverless deployment."},
+
+{"question":"Which tool helps developers collaborate globally?","options":["GitHub","Calculator","Paint","Word"],"answer":0,"explanation":"GitHub enables global collaboration."},
+
+{"question":"Which workflow is correct?","options":["Developer → Git → GitHub → Vercel → Website","Developer → Printer → Server","Laptop → USB → Screen","Code → Camera → Internet"],"answer":0,"explanation":"Modern development uses GitHub and Vercel."},
+
+{"question":"Which Git command creates commit and adds files together?","options":["git add+commit","git commit -am","git combine","git record"],"answer":1,"explanation":"git commit -am stages and commits tracked files."},
+
+{"question":"Which tool tracks project changes over time?","options":["Git","Vercel","Node","Chrome"],"answer":0,"explanation":"Git maintains version history."},
+
+{"question":"Which platform hosts repositories online?","options":["GitHub","Linux","Windows","Photoshop"],"answer":0,"explanation":"GitHub hosts repositories."},
+
+{"question":"Which command shows remote repository URL?","options":["git remote -v","git url","git link","git server"],"answer":0,"explanation":"git remote -v lists remote repos."},
+
+{"question":"Which hosting platform provides automatic CI/CD?","options":["Vercel","Excel","Photoshop","Word"],"answer":0,"explanation":"Vercel supports CI/CD."},
+
+{"question":"Which GitHub feature allows collaboration review?","options":["Pull request","Commit","Push","Clone"],"answer":0,"explanation":"Pull requests enable code review."},
+
+{"question":"Which system distributes content globally?","options":["CDN","LAN","CPU","GPU"],"answer":0,"explanation":"CDN improves website speed."},
+
+{"question":"Which platform simplifies frontend deployment?","options":["Vercel","GitHub Desktop","Visual Studio","Notepad"],"answer":0,"explanation":"Vercel simplifies deployment."},
+
+{"question":"Which technology supports automatic builds on Vercel?","options":["CI/CD pipeline","Manual script","Local server","Offline compile"],"answer":0,"explanation":"CI/CD automates builds."},
+
+{"question":"Which Git command stages a specific file?","options":["git add filename","git stage","git upload","git push file"],"answer":0,"explanation":"git add filename stages file."},
+
+{"question":"Which hosting platform provides preview deployments?","options":["Vercel","Windows","Linux","Photoshop"],"answer":0,"explanation":"Vercel provides preview deployments."}
+]
+;
+
+let current=0;
+let letters=["A","B","C","D"];
+
+let availableRolls=[];
+for(let i=125;i<=186;i++){
+if(i!=170 && i!=180){
+availableRolls.push("23BCS"+i);
+}
+}
+availableRolls.push("23BCSL07","23BCSL08");
+
+function getUniqueRoll(){
+let index=Math.floor(Math.random()*availableRolls.length);
+return availableRolls.splice(index,1)[0];
+}
+
+function loadQuestion(){
+document.getElementById("roll").innerText="Roll No: "+getUniqueRoll();
+document.getElementById("progress").innerText="Question "+(current+1)+" of "+questions.length;
+let q=questions[current];
+document.getElementById("question").innerText=q.question;
+
+let html="";
+for(let i=0;i<q.options.length;i++){
+html+=`<div class="option" id="option${i}">
+<input type="radio" name="option" value="${i}">
+<strong>${letters[i]})</strong> ${q.options[i]}
+</div>`;
+}
+document.getElementById("options").innerHTML=html;
+document.getElementById("feedback").innerText="";
+document.getElementById("submitBtn").disabled=false;
+}
+
+function checkAnswer(){
+let selected=document.querySelector('input[name="option"]:checked');
+if(!selected){ alert("Select an option"); return; }
+
+let answer=questions[current].answer;
+let selectedValue=parseInt(selected.value);
+
+for(let i=0;i<questions[current].options.length;i++){
+let d=document.getElementById("option"+i);
+if(i===answer)d.classList.add("correct-option");
+if(i===selectedValue && i!==answer)d.classList.add("wrong-option");
+}
+
+document.getElementById("feedback").innerText=
+"Correct Answer: "+letters[answer]+") "+questions[current].options[answer]+
+"\n\nExplanation: "+questions[current].explanation;
+
+document.getElementById("submitBtn").disabled=true;
+}
+
+function nextQuestion(){
+current++;
+if(current<questions.length) loadQuestion();
+else document.querySelector(".quiz-container").innerHTML="<h1>Quiz Completed Successfully!</h1>";
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
